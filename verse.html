@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bible Verse</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            margin: 2rem;
+            color: #111827;
+        }
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 1rem;
+        }
+        #verseCard {
+            border: 1px solid #d1d5db;
+            border-radius: 1rem;
+            padding: 2rem;
+            background: #ffffff;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            transition: all 0.3s ease;
+            line-height: 1.8;
+        }
+        #verseCard p {
+            margin: 0.75rem 0;
+            font-size: 1.15rem;
+        }
+        #verseCard.styled {
+            background: radial-gradient(circle at top left, #fde8c8 0%, #e1c194 100%);
+            border-color: #7a5a28;
+            color: #2c1f12;
+            box-shadow: 0 22px 45px rgba(99, 62, 13, 0.25);
+            transform: translateY(-1px);
+            font-family: 'Papyrus', 'Garamond', serif;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+        }
+        .actions {
+            margin-top: 1.25rem;
+            display: inline-flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        button {
+            padding: 0.8rem 1rem;
+            border: 1px solid #8f6a32;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            background: #b9863a;
+            color: white;
+        }
+        button:hover {
+            background: #9c6e29;
+        }
+        button.remove {
+            background: #9c2b2b;
+            border-color: #7a1d1d;
+        }
+        a {
+            margin-top: 1rem;
+            padding: 4px 8px;
+            border-radius: 0.5rem;
+            background: #0f766e;
+            display: inline-block;
+            color:white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Bible Verse</h1>
+        <div id="verseCard">
+            <p><strong>Philippians 4:13</strong></p>
+            <p>“I can do all things through Christ who strengthens me.”</p>
+        </div>
+        <div class="actions">
+            <button id="applyStyle">Apply biblical style</button>
+            <button id="removeStyle" class="remove">Remove biblical style</button>
+        </div>
+        <a href="index.html">← Back to landing page</a>
+    </main>
+    <script>
+        const verseCard = document.getElementById('verseCard');
+        const applyStyle = document.getElementById('applyStyle');
+        const removeStyle = document.getElementById('removeStyle');
+
+        applyStyle.addEventListener('click', () => {
+            verseCard.classList.add('styled');
+        });
+
+        removeStyle.addEventListener('click', () => {
+            verseCard.classList.remove('styled');
+        });
+    </script>
+</body>
+</html>

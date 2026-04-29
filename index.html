@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS DOM Manipulation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            margin: 2rem;
+            color: #1f2937;
+        }
+        main {
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+        h1 {
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin-top: 0;
+            color: #4b5563;
+        }
+        .button-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .button-grid button {
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 0.75rem;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .button-grid button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Basic JS DOM Manipulation</h1>
+        <p>Navigate to the interactive example pages below.</p>
+        <div class="button-grid">
+            <button type="button" onclick="location.href='banner.html'">Banner Page</button>
+            <button type="button" onclick="location.href='verse.html'">Verse Page</button>
+            <button type="button" onclick="location.href='password.html'">Password Page</button>
+            <button type="button" onclick="location.href='inventory.html'">Inventory Page</button>
+        </div>
+    </main>
+</body>
+</html>

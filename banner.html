@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            background: #fefcf6;
+            color: #1d1d1d;
+        }
+        main {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .banner {
+            padding: 1rem 1.25rem;
+            background: #ffe8d6;
+            border: 1px solid #ffb703;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        ul {
+            list-style: disc inside;
+            margin-bottom: 1.5rem;
+            padding-left: 0;
+        }
+        ul.alt-font {
+            font-family: 'Georgia', serif;
+        }
+        .controls {
+            display: grid;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .controls label {
+            display: block;
+            font-weight: 600;
+        }
+        .controls input {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.25rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+        }
+        .controls button {
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            background: #0f766e;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .controls button:hover {
+            background: #115e59;
+        }
+        .back-link {
+            margin-top: 1rem;
+            padding: 4px 8px;
+            border-radius: 0.5rem;
+            background: #0f766e;
+            display: inline-block;
+            color:white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Bucket List</h1>
+        <div id="bucketListBanner" class="banner">Here are the things I want to explore</div>
+        <ul id="bucketList">
+            <li>Develop a 3D Graphics Engine</li>
+            <li>Travel to Japan</li>
+            <li>Learn a New Language</li>
+        </ul>
+        <div class="controls">
+            <label for="newFood">New item</label>
+            <input id="newFood" type="text" placeholder="Enter a new item" />
+            <button id="addButton" type="button">Add item</button>
+            <button id="fontButton" type="button">Change font family</button>
+            <button id="boldButton" type="button">Toggle bold</button>
+        </div>
+        <a class="back-link" href="index.html"> Back to landing page</a>
+    </main>
+    <script>
+        const bucketList = document.getElementById('bucketList');
+        const newFood = document.getElementById('newFood');
+        const addButton = document.getElementById('addButton');
+        const fontButton = document.getElementById('fontButton');
+        const boldButton = document.getElementById('boldButton');
+
+        let isAltFont = false;
+        let isBold = false;
+        // Shorthand for adding event listeners to buttons
+        addButton.addEventListener('click', () => {
+            const value = newFood.value.trim();
+            if (!value) {
+                newFood.focus();
+                return;
+            }
+
+            const li = document.createElement('li');
+            li.textContent = value;
+            li.style.fontWeight = isBold ? 'bold' : 'normal';
+
+            bucketList.appendChild(li);
+            newFood.value = '';
+            newFood.focus();
+        });
+
+        fontButton.addEventListener('click', () => {
+            isAltFont = !isAltFont;
+            bucketList.classList.toggle('alt-font', isAltFont);
+        });
+
+        boldButton.addEventListener('click', () => {
+            isBold = !isBold;
+            Array.from(bucketList.children).forEach((item) => {
+                item.style.fontWeight = isBold ? 'bold' : 'normal';
+            });
+        });
+    </script>
+</body>
+</html>

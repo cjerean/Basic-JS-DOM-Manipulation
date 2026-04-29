@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f8fc;
+            margin: 2rem;
+            color: #111827;
+        }
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            background: white;
+            padding: 1.75rem;
+            border-radius: 1rem;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        label {
+            display: flex;
+            flex-direction: column;
+            font-weight: 600;
+        }
+        input {
+            padding: 0.75rem;
+            margin-top: 0.35rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+        }
+        button {
+            padding: 0.95rem 1rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+        th, td {
+            padding: 0.85rem 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #eef2ff;
+        }
+        button.actions {
+            margin-right: 0.5rem;
+            background: #0f766e;
+        }
+        button.actions.delete {
+            background: #dc2626;
+        }
+        .back-link {
+            margin-top: 1rem;
+            padding: 4px 8px;
+            border-radius: 0.5rem;
+            background: #0f766e;
+            display: inline-block;
+            color:white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Inventory Manager</h1>
+        <div class="form-row">
+            <label>
+                Item name
+                <input id="itemName" type="text" placeholder="Enter item name" />
+            </label>
+            <label>
+                Quantity
+                <input id="itemQuantity" type="number" min="1" placeholder="Enter quantity" />
+            </label>
+        </div>
+        <button id="saveButton" type="button">Add item</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="inventoryBody"></tbody>
+        </table>
+        <a class="back-link" href="index.html"> Back to landing page</a>
+    </main>
+    <script>
+        const itemName = document.getElementById('itemName');
+        const itemQuantity = document.getElementById('itemQuantity');
+        const saveButton = document.getElementById('saveButton');
+        const inventoryBody = document.getElementById('inventoryBody');
+
+        let currentEditRow = null;
+
+        function clearForm() {
+            itemName.value = '';
+            itemQuantity.value = '';
+            saveButton.textContent = 'Add item';
+            currentEditRow = null;
+        }
+
+        function createRow(name, quantity) {
+            const row = document.createElement('tr');
+            const nameCell = document.createElement('td');
+            const qtyCell = document.createElement('td');
+            const actionsCell = document.createElement('td');
+            const editButton = document.createElement('button');
+            const deleteButton = document.createElement('button');
+
+            nameCell.textContent = name;
+            qtyCell.textContent = quantity;
+            editButton.textContent = 'Edit';
+            deleteButton.textContent = 'Delete';
+            editButton.type = 'button';
+            deleteButton.type = 'button';
+            editButton.className = 'actions';
+            deleteButton.className = 'actions delete';
+
+            editButton.addEventListener('click', () => {
+                itemName.value = nameCell.textContent;
+                itemQuantity.value = qtyCell.textContent;
+                saveButton.textContent = 'Update item';
+                currentEditRow = row;
+            });
+
+            deleteButton.addEventListener('click', () => {
+                if (currentEditRow === row) {
+                    clearForm();
+                }
+                inventoryBody.removeChild(row);
+            });
+
+            actionsCell.appendChild(editButton);
+            actionsCell.appendChild(deleteButton);
+            row.appendChild(nameCell);
+            row.appendChild(qtyCell);
+            row.appendChild(actionsCell);
+            return row;
+        }
+
+        saveButton.addEventListener('click', () => {
+            const name = itemName.value.trim();
+            const quantity = itemQuantity.value.trim();
+
+            if (!name || !quantity || Number(quantity) <= 0) {
+                alert('Please enter a valid item name and quantity.');
+                return;
+            }
+
+            if (currentEditRow) {
+                currentEditRow.cells[0].textContent = name;
+                currentEditRow.cells[1].textContent = quantity;
+                clearForm();
+                return;
+            }
+
+            const newRow = createRow(name, quantity);
+            inventoryBody.appendChild(newRow);
+            clearForm();
+        });
+    </script>
+</body>
+</html>
